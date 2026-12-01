@@ -2492,7 +2492,10 @@ c bdj 2018-08-28  added to defeat the bottom smoothing for EMRRP model
 c end bdj 2018-08-28  added to defeat the bottom smoothing for EMRRP model
         IF(IPROFL.GE.1) ZB0(J,L)=ZB(J,L)
         !IF(IPERM.EQ.1.OR.ISEDAV.GE.1) ZP(J,L)=PSLOPE(J)
-        IF(IPERM.EQ.1.OR.abs(ISEDAV).GE.1) ZP(J,L)=PSLOPE(J)!bdj 2025-11-12 
+        IF(IPERM.EQ.1.OR.ABS(ISEDAV).GE.1) THEN
+          IF(ISMOOTH.EQ.1) ZP(J,L)=PSLOPE(J)
+          IF(ISMOOTH.EQ.0) ZP(J,L)=ZPRAW(J)
+        endif
         IF(ICLAY.EQ.1) ZP0(J,L)=ZP(J,L)
         IF(ISEDAV.EQ.2) THEN
           IF(WMNODE(J,L).LE.0.D0) THEN

@@ -217,7 +217,8 @@ C     MAXITE = 20 for maximum number of iteration
 C     
 C     Store the first line of this CSHORE program on ODOC output file
 C     ------------------------------------------------------------------
-      VER = 'CSHORE USACE version, 2014 last edit 2026-11-23 ' !bdj
+      VER = 'CSHORE USACE version, 2014 last edit 2026-12-01 ' !bdj
+C      VER = 'CSHORE USACE version, 2014 last edit 2026-11-23 ' !bdj
 C      VER = 'CSHORE USACE version, 2014 last edit 2026-11-20' !bdj
 C      VER = 'CSHORE USACE version, 2014 last edit 2026-09-17' !bdj
 C      VER = 'CSHORE USACE version, 2014 last edit 2026-08-25' !bdj

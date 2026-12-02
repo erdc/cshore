@@ -1,3 +1,4 @@
+
 function out = load_results_usace(fname)
 % function out = load_results_usace(fname)
 
@@ -401,7 +402,15 @@ if out.params.iprofl
   for i = 1:num_output
     tline = fgetl(fid);
     tline = str2num(tline);
+    if length(tline)==3;
+      N = tline(2);
+      tme = tline(3);
+    elseif length(tline)==2;
+      N = tline(1);
+      tme=tline(2);
+    end
     [tot]=fscanf(fid,'%f %f %f %f\n',[4,tline(2)])';
+    out.sed(i).time = tme;
     out.sed(i).x_cross = [tot(:,1); NaN(length(out.morpho(1).x)-size(tot,1),1)];
     out.sed(i).qbx = [tot(:,2); NaN(length(out.morpho(1).x)-size(tot,1),1)];
     out.sed(i).qsx = [tot(:,3); NaN(length(out.morpho(1).x)-size(tot,1),1)];
